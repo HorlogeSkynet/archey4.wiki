@@ -30,7 +30,7 @@ If both of these lines are empty, please [open an issue](https://github.com/Horl
 
 ## Step 2: Add your distribution's ID
 In `archey/distributions.py`, add your distribution to the list in the `Distributions` class, with a sensible capitalised name. For example, Ubuntu is in the list as follows:
-```
+```python
 UBUNTU = 'ubuntu'
 ```
 If the output from above didn't contain an `id`, but has a `like` field, then use that instead (e.g. `debian` in this case). If it already exists, please open an issue for help.
@@ -55,9 +55,27 @@ Make sure to add your logo to `archey/logos/__init__.py` with the others:
 from archey.logos.ubuntu import UBUNTU
 ```
 
-## Step 4: Update `constants.py`
-<!-- to write:
-* add logo
-* picking colors from `Colors`
-* adding those colors to the constants file as a list
--->
+## Step 4: Update project constants
+The logo you've just added in the previous step has now to be referenced in the `archey/constants.py` module:
+```python
+LOGOS_DICT = {
+    # ...
+    Distributions.UBUNTU: logos.UBUNTU,
+    # ...
+}
+```
+
+... but remember! It contained colors, so you'll have to set them anyhow.
+For this, find the `archey/colors.py` module, and gather the names of the ones you need.
+Then, re-edit `archey/constants.py` and add them:
+```python
+COLORS_DICT = {
+    # ...
+    Distributions.UBUNTU: [Colors.RED_BRIGHT, Colors.RED_NORMAL, Colors.YELLOW_BRIGHT],
+    # ...
+}
+```
+
+---
+
+Congratulations, you did it! 🎉
