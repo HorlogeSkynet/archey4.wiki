@@ -106,7 +106,7 @@ class TestMyModule(unittest.TestCase, CustomAssertions):
 The list of custom assertions is:
  * `assertListEmpty(obj)` - asserts that the supplied object:
    * is a list - `isinstance(obj, list) == True`
-   * contains no items - `obj == False`
+   * contains no items - `(not obj) == True`
 
 ## Entries
 There are some supplied helper methods in `archey/test/entries/__init__.py` to aid writing clean and stable entry tests. To use them, simply import them, e.g.:
