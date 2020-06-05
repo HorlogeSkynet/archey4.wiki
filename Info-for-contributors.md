@@ -8,7 +8,7 @@ Currently, Archey is written as a root Python package `archey` with modules for 
  * `distributions.py` contains the supported distributions and methods for detecting the running distribution.
  * `entry.py` is a base-class definition which is used by all of Archey's entries; more details below.
  * `output.py` has the `Output` class, which deals with all of Archey's output tasks.
- * `processes.py` contains a singleton class which keeps a list of all running processes on the system.
+ * `processes.py` contains a singleton class which gathers a list of all running processes on the system.
  * `singleton.py` contains the singleton meta-class used by `Processes` and `Configuration`.
 
 There are also sub-packages:
@@ -29,7 +29,7 @@ A brief overview of Archey's directory structure is:
 ├── packaging/    // Build scripts for packaging
 ├── .pylintrc     // PyLint configuration
 ├── .travis.yml   // CI configuration
-├── archey.1      // Man page
+├── archey.1      // *NIX manual page
 ├── COPYRIGHT.md  // Copyright info
 ├── LICENSE       // Project Licensing
 └── setup.py      // Distutils packaging file
@@ -77,7 +77,7 @@ Use to get a mock "instance" of an entry, e.g.:
 ```python
 CPU_mock_instance = HelperMethods.entry_mock(CPU)
 ```
-This method is intended to aid in writing tests for instance methods of an entry. It creates a `MagicMock` which wraps all attributes of the entry, and acts like a "default" entry which inherits from `archey.entry.Entry`. That is to say, it always additionally has...
+This method is intended to aid in writing tests for instance methods of an entry. It creates a `MagicMock` which wraps all attributes of the entry, and acts like a "default" entry which inherits from `archey.entry.Entry`. That is to say, it always additionally has:
  * `.name` attribute equal to the class-name of the entry supplied.
  * `.value` attribute as `None`.
  * `._configuration` attribute - see below.
@@ -87,7 +87,7 @@ When you use this method, `_configuration` is set as Archey's default configurat
 CPU_specific_configuration = {
     'a_key': {
         # keys already in this sub-dict but not specified are preserved.
-        'existing_key': 'new_value',  # updates the value.
+        'existing_key': 'new_value',     # updates the value.
         'non_existing_key': 'new_value'  # adds the key/value pair.
     }
 }
@@ -95,5 +95,5 @@ CPU_mock_instance = HelperMethods.entry_mock(CPU, configuration=CPU_specific_con
 ```
 In this way, you can always be sure that your methods are dealing with the default configuration, and easily update specific configuration values if required. **Note that you cannot delete key/value pairs already present in the default configuration**, as is consistent with Archey's runtime configuration loading.
 
-
 ## Other
+<!-- TODO ? -->
