@@ -21,18 +21,22 @@ A brief overview of Archey's directory structure is:
 <!-- C's syntax highlighting makes this look good in a code block -->
 ```c
 .
-├── .github/      // GitHub's issue/PR templates
-├── archey/       // Python module root directory
-│   ├── entries   // Code for each entry
-│   ├── logos     // ASCII art logos
-│   └── test      // Unit tests
-├── packaging/    // Build scripts for packaging
-├── .pylintrc     // PyLint configuration
-├── .travis.yml   // CI configuration
-├── archey.1      // *NIX manual page
-├── COPYRIGHT.md  // Copyright info
-├── LICENSE       // Project Licensing
-└── setup.py      // Distutils packaging file
+├── .github/         // GitHub's issue/PR templates
+├── archey/          // Python module root directory
+│   ├── entries/     // Code for each entry
+│   ├── logos/       // ASCII art logos
+│   └── test/        // Unit tests
+│   └── *.py         // Entry points and main Python modules
+│   └── config.json  // Default configuration file
+├── dist/            // Packages and binaries generation target
+├── packaging/       // Build scripts for packaging
+├── .pylintrc        // PyLint configuration
+├── .travis.yml      // CI configuration
+├── COPYRIGHT.md     // Copyright info
+├── LICENSE          // Project licensing
+├── README.md        // Project description and documentation
+├── archey.1         // *NIX manual page
+└── setup.py         // Distutils packaging file
 ```
 
 # Writing entries or modules
