@@ -25,8 +25,8 @@ A brief overview of Archey's directory structure is:
 ├── archey/          // Python module root directory
 │   ├── entries/     // Code for each entry
 │   ├── logos/       // ASCII art logos
-│   └── test/        // Unit tests
-│   └── *.py         // Entry points and main Python modules
+│   ├── test/        // Unit tests
+│   ├── *.py         // Entry points and main Python modules
 │   └── config.json  // Default configuration file
 ├── dist/            // Packages and binaries generation target
 ├── packaging/       // Build scripts for packaging
