@@ -4,7 +4,7 @@ This is a requirement for GitHub's contribution flow. You need to:
  * [OPTIONAL] Create a new branch.
  * Make the desired changes in the steps below.
  * Commit your changes to your fork.
- * Open a pull request from your fork to `master` in this repository.
+ * Open a pull request from your fork to `develop` in this repository.
 
 See the [great GitHub guides](https://guides.github.com/activities/forking/) for help on doing this step.
 
