@@ -1,3 +1,8 @@
-# Welcome to the archey4 wiki!
+# Welcome to the Archey4 wiki!
 
-The wiki is currently being written, but will soon contain details for both contributors and users of the project.
+## Table of Content
+
+* [How do I add a distribution to Archey?](https://github.com/HorlogeSkynet/archey4/wiki/How-do-I-add-a-distribution-to-Archey%3F)
+* [Info for contributors](https://github.com/HorlogeSkynet/archey4/wiki/Info-for-contributors)
+* [Migration guides](https://github.com/HorlogeSkynet/archey4/wiki/Migration-guides)
+* [Packaging](https://github.com/HorlogeSkynet/archey4/wiki/Packaging)
