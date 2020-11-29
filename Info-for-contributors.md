@@ -17,17 +17,15 @@ There are also sub-packages:
 
 ## Directory structure
 A brief overview of Archey's directory structure is:
-
 <!-- C's syntax highlighting makes this look good in a code block -->
 ```c
 .
-├── .github/         // GitHub's issue/PR templates
+├── .github/         // GitHub's issue/PR templates and Actions workflow
 ├── archey/          // Python module root directory
 │   ├── entries/     // Code for each entry
 │   ├── logos/       // ASCII art logos
 │   ├── test/        // Unit tests
-│   ├── *.py         // Entry points and main Python modules
-│   └── config.json  // Default configuration file
+│   └── *.py         // Entry points and main Python modules
 ├── dist/            // Packages and binaries generation target
 ├── packaging/       // Build scripts for packaging
 ├── .pylintrc        // PyLint configuration
@@ -35,6 +33,7 @@ A brief overview of Archey's directory structure is:
 ├── COPYRIGHT.md     // Copyright info
 ├── LICENSE          // Project licensing
 ├── README.md        // Project description and documentation
+├── config.json      // Default configuration file
 ├── archey.1         // *NIX manual page
 └── setup.py         // Distutils packaging file
 ```
@@ -43,27 +42,36 @@ A brief overview of Archey's directory structure is:
 Some useful things to know while writing code for Archey...
 
 ## Configuration
-If you're writing an entry, inheriting from the `archey.entry.Entry` class will provide you with configuration in the instance attribute `_configuration`.
+
+If you're writing an entry, inheriting from the `archey.entry.Entry` class will provide you with configuration in the instance attribute `options`.
 ```python
 from archey.entry import Entry
+
 class MyEntry(Entry):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Now `self._configuration` contains the configuration.
-        some_config_item = self._configuration.get('key')
+
+        # `self.options` contains specific configuration related to your entry.
+        an_option_value = self.options.get('key')
+
+        # For i18n, `default_strings` will also be propagated as a protected attribute.
+        not_detected_str = self._default_strings.get('not_detected')
 ```
 
-Otherwise, to get the configuration set by the user, import the configuration module and simply instantiate the `Configuration` class:
+Otherwise, when writing/fixing an internal module of Archey, to get the (global) configuration set by the user, import the configuration module and simply instantiate the `Configuration` class:
 ```python
 from archey.configuration import Configuration
+
 config = Configuration()
 some_config_item = config.get('key')
 ```
+
 This works at all times in all modules, since `Configuration` is a singleton which is populated when Archey launches.
 
 `Configuration` is also an iterable, so you can get the whole thing as a `dict` if you really want:
 ```python
 from archey.configuration import Configuration
+
 config_dict = dict(Configuration())
 ```
 
@@ -75,28 +83,33 @@ from archey.entry import Entry
 class MyEntry(Entry):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
+        # `name` defaults to entry's internal name.
+        self.name = 'MyEntry'
+        self.value = None
 ```
 
-In an entry, the goal is to put a Python object into the `value` attribute which best represents the data you have. For example, the `CPU` entry's `value` is simply a string with the CPU name in it. A slightly more complex example is `Distro`, whose `value` is a dictionary with the keys `name` and `arch`, whose values are strings corresponding to the name and architecture of the detected distro respectively.
+In an entry, the goal is to put a Python object into the `value` attribute which best represents the data you have. For example, the `Hostname` entry's `value` is simply a string containing your system host-name in it. A slightly more complex example is `Distro`, whose `value` is a dictionary with the keys `name` and `arch`, whose values are strings corresponding to the name and architecture of the detected distribution respectively.
 
 When Archey is run, all entries are instantiated and either:
  * If running in normal mode, `Output` calls `MyEntry.output` to add the entry to the output.
  * If running in API mode (i.e. currently JSON output mode using `-j`), `output` is never called and the `value` attribute is serialized to JSON using Python's default serializer.
 
-The default `Entry` base-class `output` method simply calls `str()` on `value` to get a string representation -- this method calls the value's `__str__` method, falling back to `repr()`. If you want, for example, to output a dictionary with custom formatting, you have to override `output`. You should be able to do this easily by expanding on the basic method in the `Entry` base class.
+The default `Entry` base-class `output` method simply calls `str()` on `value` to get a string representation -- this method calls the `__str__` method, falling back to `repr()`. If you want, for example, to output a dictionary with custom formatting, you have to override `output`. You should be able to do this easily by expanding on the basic method in the `Entry` base class.
 
 Keep in mind:
  * **Don't put important code in the `output` method that is required for a sane `value` attribute.**
  * **Don't put a custom class in `value`, otherwise we can't serialize it for JSON output!**
 
 # Test guidelines
-Archey uses the `unittest` Python module. All of our tests can be found in `archey/test`. Each file is named in the format `test_archey_{module name}`. All entry tests belong in the `entries` subfolder.
+Archey uses the `unittest` Python module. All of our tests can be found in `archey/test`. Each file is named in the format `test_archey_{module name}`. All entry tests belong in the `entries` sub-folder.
 
 ## All modules
 ### Custom assertions
 There is currently one helper class for all other modules; this is the `CustomAssertions` class (it can also be used in entry tests if desired). It is used by inheriting it in the testing class, e.g.:
 ```python
 import unittest
+
 from archey.test import CustomAssertions
 
 class TestMyModule(unittest.TestCase, CustomAssertions):
@@ -123,12 +136,16 @@ Use to get a mock "instance" of an entry, e.g.:
 ```python
 CPU_mock_instance = HelperMethods.entry_mock(CPU)
 ```
+
 This method is intended to aid in writing tests for instance methods of an entry. It creates a `MagicMock` which wraps all attributes of the entry, and acts like a "default" entry which inherits from `archey.entry.Entry`. That is to say, it always additionally has:
  * `.name` attribute equal to the class-name of the entry supplied.
  * `.value` attribute as `None`.
- * `._configuration` attribute - see below.
+ * `.options` attribute - see below.
+ * `._default_strings` protected attribute, containing default i18n strings.
 
-When you use this method, `_configuration` is set as Archey's default configuration by default. There is an optional keyword argument `configuration`, where a dictionary can be supplied that will be merged onto the default configuration. That is to say any specified values are updated, and any new values are added to the default configuration.
+<!-- XXX: Now outdated, we have to figure out whether we should keep this or not.
+
+When you use this method, `_default_strings` is set as Archey's default configuration by default. There is an optional keyword argument `configuration`, where a dictionary can be supplied that will be merged onto the default configuration. That is to say any specified values are updated, and any new values are added to the default configuration.
 ```python
 CPU_specific_configuration = {
     'a_key': {
@@ -140,5 +157,6 @@ CPU_specific_configuration = {
 CPU_mock_instance = HelperMethods.entry_mock(CPU, configuration=CPU_specific_configuration)
 ```
 In this way, you can always be sure that your methods are dealing with the default configuration, and easily update specific configuration values if required. **Note that you cannot delete key/value pairs already present in the default configuration**, as is consistent with Archey's runtime configuration loading.
+-->
 
 <!-- should add info about the configuration clean patcher here too -->
