@@ -8,7 +8,7 @@
 > Also (and always) check the [README](https://github.com/HorlogeSkynet/archey4/blob/master/README.md#configuration-optional) for some examples and further explanations. 
 
 Starting with v4.9.0, entries can be re-ordered, renamed (`name` special key) and temporary disabled (`disabled` special key).  
-Additionally, their respective options are now declared as neighbor keys.
+Additionally, their respective options are now declared as neighbor key-value pairs.
 
 ```javascript
 {
@@ -37,7 +37,7 @@ As consequences and for consistency purposes :
 
 * `colors_palette.honor_ansi_color` is now a "root" option (`honor_ansi_color`) ;
 * `colors_palette.use_unicode` has been moved to `Terminal` entry specific options ;
-* `limits.{disk,ram}.{warning,danger}` have been respectively moved to `Disk` and `RAM` entries specific options (`warning_use_percent` & `danger_use_percent`) ;
+* `limits.{disk,ram}.{warning,danger}` have been respectively moved to their respective entries options as `{warning,danger}_use_percent` ;
 * `ip_settings` & `timeout` options have been puzzled across `LAN_IP` & `WAN_IP`.
 
 New settings have also appeared (should be self-explanatory) :
