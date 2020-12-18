@@ -3,13 +3,15 @@
 Currently, Archey is written as a root Python package `archey` with modules for our core functionality:
  * `api.py` provides the JSON API, which may be extended in the future to support other notations.
  * `colors.py` provides functionality dealing with ANSI/ECMA escape codes for coloured text.
- * `configuration.py` provides a singleton `Configuration` class, which is hopefully self-explanatory.
- * `constants.py` currently provides some constants we use in the project; mappings of distributions to colors and logos, and the default configuration of Archey.
- * `distributions.py` contains the supported distributions and methods for detecting the running distribution.
+ * `configuration.py` provides a singleton `Configuration` class, which is hopefully self-explanatory, as long as default required options.
+ * `distributions.py` contains the supported distributions and methods for detecting the system one.
  * `entry.py` is a base-class definition which is used by all of Archey's entries; more details below.
+ * `environment.py` contains a singleton class which is our interface to deal with "global" environment variables altering Archey's behavior.
  * `output.py` has the `Output` class, which deals with all of Archey's output tasks.
  * `processes.py` contains a singleton class which gathers a list of all running processes on the system.
- * `singleton.py` contains the singleton meta-class used by `Processes` and `Configuration`.
+ * `screenshot.py` contains a standalone function which is responsible to find _a_ way to take a screenshot ("best effort").
+ * `singleton.py` contains the singleton meta-class used by `Processes`, `Configuration`, `Environment` & `Utility`.
+ * `utility.py` contains a singleton class defining some internal utility functions used by Archey.
 
 There are also sub-packages:
  * `archey/entries` -- Each module in this package corresponds to one Archey entry.
@@ -23,13 +25,13 @@ A brief overview of Archey's directory structure is:
 ├── .github/         // GitHub's issue/PR templates and Actions workflow
 ├── archey/          // Python module root directory
 │   ├── entries/     // Code for each entry
-│   ├── logos/       // ASCII art logos
+│   ├── logos/       // ASCII art logos and colors, as Python modules
 │   ├── test/        // Unit tests
 │   └── *.py         // Entry points and main Python modules
 ├── dist/            // Packages and binaries generation target
 ├── packaging/       // Build scripts for packaging
 ├── .pylintrc        // PyLint configuration
-├── .travis.yml      // CI configuration
+├── mypy.ini         // Mypy configuration
 ├── COPYRIGHT.md     // Copyright info
 ├── LICENSE          // Project licensing
 ├── README.md        // Project description and documentation
