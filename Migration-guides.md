@@ -16,7 +16,7 @@ stickytape \
     --copy-shebang \
     --add-python-path . \
     --output-file dist/archey \
-    --add-python-module archey.logos."$(python -c 'import distro; print(distro.id())')" \
+    --add-python-module archey.logos."$(python3 -c 'import distro; print(distro.id())')" \
     archey/__main__.py
 
 # OR
@@ -26,7 +26,7 @@ pyinstaller \
     --specpath dist \
     --name archey \
     --onefile archey/__main__.py \
-    --hidden-import archey.logos."$(python -c 'import distro; print(distro.id())')" \
+    --hidden-import archey.logos."$(python3 -c 'import distro; print(distro.id())')" \
     --log-level WARN
 ```
 
