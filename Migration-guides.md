@@ -2,6 +2,11 @@
 
 ## v4.9 &rarr; v4.10
 
+### Python 3.4 has been dropped
+
+Everything's in the title. We **really** advise you to upgrade to Python >= 3.6 if possible.  
+The v4.9 branch of Archey will be the last one supporting Python 3.4, sorry :roll_eyes:
+
 ### Standalone building breakage
 
 > **TL;DR** If you happen to standalone-build Archey, we now advise you to use PEX for a much simpler procedure.
@@ -36,7 +41,7 @@ You can repeat respective flags to import multiple logos (including each one of 
 
 ## v4.8 &rarr; v4.9
 
-### Configuration file layout
+### Configuration file layout change
 
 > **TL;DR** You should get the [new template](!!TODO!!) and backport your configuration to it.  
 > Also (and always) check the [README](https://github.com/HorlogeSkynet/archey4/blob/master/README.md#configuration-optional) for some examples and further explanations. 
