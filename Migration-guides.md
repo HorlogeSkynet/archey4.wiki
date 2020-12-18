@@ -1,8 +1,42 @@
 # Migration guides
 
-## Configuration file
+## v4.9 &rarr; v4.10
 
-### v4.8 &rarr; v4.9
+### Standalone building breakage
+
+> **TL;DR** If you happen to standalone-build Archey, we now advise you to use PEX for a much simpler procedure.
+
+Distributions' logos are now lazy-imported by Python (for performance purposes).  
+This **broke** standalone building against Stickytape & PyInstaller (they are not capable to include those "hidden/static/non-implicit" imports).  
+As a _workaround_, one way to _still_ use them is to use one of their option to manually add required logos to final "builds".  
+If you do not plan to move n' use your build on another system, you could simply run something like :
+
+```bash
+stickytape \
+    --copy-shebang \
+    --add-python-path . \
+    --output-file dist/archey \
+    --add-python-module archey.logos."$(python -c 'import distro; print(distro.id())')" \
+    archey/__main__.py
+
+# OR
+
+pyinstaller \
+    --distpath dist \
+    --specpath dist \
+    --name archey \
+    --onefile archey/__main__.py \
+    --hidden-import archey.logos."$(python -c 'import distro; print(distro.id())')" \
+    --log-level WARN
+```
+
+This would "automatically" include your **CURRENT** distribution logo to the final file.  
+You can repeat respective flags to import multiple logos (including each one of them if you want :stuck_out_tongue_winking_eye:).
+
+
+## v4.8 &rarr; v4.9
+
+### Configuration file layout
 
 > **TL;DR** You should get the [new template](!!TODO!!) and backport your configuration to it.  
 > Also (and always) check the [README](https://github.com/HorlogeSkynet/archey4/blob/master/README.md#configuration-optional) for some examples and further explanations. 
