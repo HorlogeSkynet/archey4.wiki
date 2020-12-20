@@ -20,7 +20,7 @@ Since v4.7.2, Archey is able to output its entries as JSON :
 # Use multiple `-j` flags to increase indentation level.
 python3 -m archey -jjj
 {
-    "data": {
+    "data": {  # Configured entries name and respective values (order is not guaranteed for Python < 3.6).
         "Distro": {
             "name": "Debian GNU/Linux 10 (buster)",
             "arch": "x86_64"
@@ -39,9 +39,9 @@ python3 -m archey -jjj
         "Processes": 256
     },
     "meta": {
-        "version": [4, 10, 0],
-        "date": "2020-12-19T12:19:31.407505",
-        "count": 4
+        "version": [4, 10, 0],                 # Version of Archey (Semver segments).
+        "date": "2020-12-19T12:19:31.407505",  # Sample datetime in ISO format.
+        "count": 4                             # Number of entries in the document `data` section.
     }
 }
 ```
