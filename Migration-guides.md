@@ -13,8 +13,8 @@ The v4.9 branch of Archey will be the last one supporting Python 3.4, sorry :rol
 
 Distributions' logos are now lazy-imported by Python (for performance purposes).  
 This **broke** standalone building against Stickytape & PyInstaller (they are not capable to include those "hidden/static/non-implicit" imports).  
-As a _workaround_, one way to _still_ use them is to use one of their option to manually add required logos to final "builds".  
-If you do not plan to move n' use your build on another system, you could simply run something like :
+As a _workaround_, one way to _still_ use them is to specify one of their options to manually add required logos to final "builds".  
+If you do not plan to move n' use your build result on another system, you could simply run something like :
 
 ```bash
 stickytape \
@@ -43,8 +43,8 @@ You can repeat respective flags to import multiple logos (including each one of 
 
 ### Configuration file layout change
 
-> **TL;DR** You should get the [new template](!!TODO!!) and backport your configuration to it.  
-> Also (and always) check the [README](https://github.com/HorlogeSkynet/archey4/blob/master/README.md#configuration-optional) for some examples and further explanations. 
+> **TL;DR** You should get the [new template](https://github.com/HorlogeSkynet/archey4/blob/v4.9.0/config.json) and backport your configuration to it.  
+> Also (and always) check the [README](https://github.com/HorlogeSkynet/archey4/blob/v4.9.0/README.md#configuration-optional) for some examples and further explanations. 
 
 Starting with v4.9.0, entries can be re-ordered, renamed (`name` special key) and temporary disabled (`disabled` special key).  
 Additionally, their respective options are now declared as neighbor key-value pairs.
