@@ -36,7 +36,7 @@ pyinstaller \
 ```
 
 This would "automatically" include your **CURRENT** distribution logo to the final file.  
-You can repeat respective flags to import multiple logos (including each one of them if you want :stuck_out_tongue_winking_eye:).
+You can repeat respective flags to import multiple logos (including all of them if you want :stuck_out_tongue_winking_eye:).
 
 
 ## v4.8 &rarr; v4.9
