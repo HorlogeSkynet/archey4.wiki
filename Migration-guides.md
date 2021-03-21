@@ -1,5 +1,12 @@
 # Migration guides
 
+## v4.10 &rarr; v4.11
+
+### Python 3.5 has been dropped
+
+So as to keep a _clean_ core and reduce technical debt, support for Python <= 3.6 has been finally dropped too.  
+The v4.10 branch of Archey will be the last one supporting Python 3.5.
+
 ## v4.9 &rarr; v4.10
 
 ### Python 3.4 has been dropped
