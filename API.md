@@ -12,6 +12,21 @@ for element in gpu.value:
     print(element)
 ```
 
+Since v4.11.0, Archey may raise `ArcheyException`. You can catch it this way for instance :
+
+```python
+from archey.exceptions import ArcheyException
+from archey.entries.uptime import Uptime
+
+try:
+    uptime = Uptime()
+except ArcheyException as e:
+    # ...
+    pass
+else:
+    print(uptime.value)
+```
+
 ## From JSON output
 
 Since v4.7.2, Archey is able to output its entries as JSON :
@@ -41,7 +56,8 @@ python3 -m archey -jjj
     "meta": {
         "version": [4, 10, 0],                 # Version of Archey (Semver segments).
         "date": "2020-12-19T12:19:31.407505",  # Sample datetime in ISO format.
-        "count": 4                             # Number of entries in the document `data` section.
+        "count": 4,                            # Number of entries in the document `data` section.
+        "distro": "debian"                     # Since v4.11.0, the distribution identifier internally used.
     }
 }
 ```
