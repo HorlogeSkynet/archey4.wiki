@@ -31,12 +31,13 @@ A brief overview of Archey's directory structure is:
 ├── dist/            // Packages and binaries generation target
 ├── packaging/       // Build scripts for packaging
 ├── .pylintrc        // PyLint configuration
-├── mypy.ini         // Mypy configuration
+├── CHANGELOG.md     // Changelog info
 ├── COPYRIGHT.md     // Copyright info
 ├── LICENSE          // Project licensing
 ├── README.md        // Project description and documentation
-├── config.json      // Default configuration file
 ├── archey.1         // *NIX manual page
+├── config.json      // Default configuration file
+├── mypy.ini         // Mypy configuration
 └── setup.py         // Distutils packaging file
 ```
 
