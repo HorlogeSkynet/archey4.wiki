@@ -26,6 +26,16 @@ Due to Archey's internal, this affect both text and API outputs, so you might ha
 So as to keep a _clean_ core and reduce technical debt, support for Python <= 3.6 has been finally dropped too.  
 The v4.10 branch of Archey will be the last one supporting Python 3.5.
 
+### Two `Distributions` public methods have been renamed
+
+```diff
+- Distributions.get_distribution_identifiers
++ Distributions.get_identifiers
+
+- Distributions.run_detection
++ Distributions.get_local
+```
+
 ## v4.9 &rarr; v4.10
 
 ### Python 3.4 has been dropped
