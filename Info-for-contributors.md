@@ -1,4 +1,4 @@
-# Structure
+# Project structure
 ## Code structure
 Currently, Archey is written as a root Python package `archey` with modules for our core functionality:
  * `api.py` provides the JSON API, which may be extended in the future to support other notations.
@@ -166,3 +166,11 @@ In this way, you can always be sure that your methods are dealing with the defau
 -->
 
 <!-- should add info about the configuration clean patcher here too -->
+
+# ... and if I'm not a developer ?
+
+Sure, you might :
+
+* propose documentation fixes or improvements for internal doc-strings, manual page, README or even [this very Wiki](https://github.com/HorlogeSkynet/archey4/wiki) ;
+* discuss changes or new features regarding the future ([roadmap](https://github.com/HorlogeSkynet/archey4/projects)) ;
+* consider [sponsoring the maintainer](https://liberapay.com/HorlogeSkynet).
