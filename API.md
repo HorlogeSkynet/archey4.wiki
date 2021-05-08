@@ -65,6 +65,6 @@ python3 -m archey -jjj
 You can easily retrieve something valuable, for instance, this way :
 
 ```bash
-archey4 -j | jq -r '.data.Kernel.release'
+archey -j | jq -r '.data.Kernel.release'
 4.19.0-13-amd64
 ```
