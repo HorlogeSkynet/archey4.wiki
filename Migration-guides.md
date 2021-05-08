@@ -1,5 +1,24 @@
 # Migration guides
 
+## v4.11 &rarr; v4.12
+
+### Multi-words names entries will be now "prettified" in output
+
+Following renaming have been performed :
+
+* `DesktopEnvironment` -> `Desktop Environment`
+* `WindowManager` -> `Window Manager`
+* `LAN_IP` -> `LAN IP`
+* `WAN_IP` -> `WAN IP`
+
+You may be affected if you don't play with `name` entries configuration option.  
+Due to Archey's internal, this affect both text and API outputs, so you might have to adapt your consumption usages :
+
+```diff
+- archey -j | jq -r '.data.DesktopEnvironment.release'
++ archey -j | jq -r '.data."Desktop Environment".release'
+```
+
 ## v4.10 &rarr; v4.11
 
 ### Python 3.5 has been dropped
