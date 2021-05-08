@@ -51,6 +51,9 @@ If you're writing an entry, inheriting from the `archey.entry.Entry` class will 
 from archey.entry import Entry
 
 class MyEntry(Entry):
+    # Use this internal attribute if your entry should have a "pretty name" different than the class'.
+    _PRETTY_NAME = 'My Entry'
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
