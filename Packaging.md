@@ -9,6 +9,8 @@ It's a BASH wrapper to:
 
 For the Arch Linux community (and Arch-based distributions), an official package is maintained on [AUR](https://aur.archlinux.org/packages/archey4/).
 
+For Darwin (macOS) users, there is a proper [Homebrew formula](https://formulae.brew.sh/formula/archey4) available on the default tap.
+
 ## Signing
 
 Debian package, Python wheel and source distribution packages are signed using [@HorlogeSkynet](https://github.com/HorlogeSkynet)'s GPG development key [`0x8208EC982FDB87DAB081D5BAA4765B091C0B650F`](https://github.com/HorlogeSkynet.gpg).  
