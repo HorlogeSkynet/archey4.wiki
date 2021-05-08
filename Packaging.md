@@ -18,5 +18,5 @@ Wheels (as long as their signatures) are uploaded as releases assets too, wherea
 
 ## Notes
 
-:warning: .DEB packages are compatible with **any** Python 3 version.  
-:warning: Several .RPM packages are built, each compatible against a **specific** Python 3 version.
+:warning: .DEB packages are compatible with **any** Python 3.6+ version.  
+:warning: Several .RPM packages are built, each one compatible against a **specific** supported Python version.
