@@ -22,7 +22,7 @@ A brief overview of Archey's directory structure is:
 <!-- C's syntax highlighting makes this look good in a code block -->
 ```c
 .
-├── .github/         // GitHub's issue/PR templates and Actions workflow
+├── .github/         // Project meta files related to GitHub repository
 ├── archey/          // Python module root directory
 │   ├── entries/     // Code for each entry
 │   ├── logos/       // ASCII art logos and colors, as Python modules
