@@ -27,6 +27,7 @@ A brief overview of Archey's directory structure is:
 │   ├── entries/     // Code for each entry
 │   ├── logos/       // ASCII art logos and colors, as Python modules
 │   ├── test/        // Unit tests
+│   ├── py.typed     // PEP-561 compliance file
 │   └── *.py         // Entry points and main Python modules
 ├── dist/            // Packages and binaries generation target
 ├── packaging/       // Build scripts for packaging
