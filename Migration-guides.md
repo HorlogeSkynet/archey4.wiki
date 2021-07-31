@@ -23,7 +23,7 @@ Due to Archey's internal, this affect both text and API outputs, so you might ha
 
 ### Python 3.5 has been dropped
 
-So as to keep a _clean_ core and reduce technical debt, support for Python <= 3.6 has been finally dropped too.  
+So as to keep a _clean_ core and reduce technical debt, support for Python < 3.6 has been finally dropped too.  
 The v4.10 branch of Archey will be the last one supporting Python 3.5.
 
 ### Two `Distributions` public methods have been renamed
