@@ -31,14 +31,14 @@ A brief overview of Archey's directory structure is:
 │   └── *.py         // Entry points and main Python modules
 ├── dist/            // Packages and binaries generation target
 ├── packaging/       // Build scripts for packaging
-├── .pylintrc        // PyLint configuration
+├── .mypy.ini        // Mypy configuration file
+├── .pylintrc        // Pylint configuration file
 ├── CHANGELOG.md     // Changelog info
 ├── COPYRIGHT.md     // Copyright info
 ├── LICENSE          // Project licensing
 ├── README.md        // Project description and documentation
 ├── archey.1         // *NIX manual page
 ├── config.json      // Default configuration file
-├── mypy.ini         // Mypy configuration
 └── setup.py         // Distutils packaging file
 ```
 
@@ -63,6 +63,9 @@ class MyEntry(Entry):
 
         # For i18n, `default_strings` will also be propagated as a protected attribute.
         not_detected_str = self._default_strings.get('not_detected')
+
+        # Starting with Archey >= 4.13.0, you may use a dedicated logger.
+        self._logger.warning('This is a warning message.')
 ```
 
 Otherwise, when writing/fixing an internal module of Archey, to get the (global) configuration set by the user, import the configuration module and simply instantiate the `Configuration` class:
@@ -149,6 +152,7 @@ This method is intended to aid in writing tests for instance methods of an entry
  * `.value` attribute as `None`.
  * `.options` attribute - see below.
  * `._default_strings` protected attribute, containing default i18n strings.
+ * `._logger` protected attribute, a dedicated `logging.Logger` object (Archey >= 4.13.0)
 
 <!-- XXX: Now outdated, we have to figure out whether we should keep this or not.
 
