@@ -31,8 +31,7 @@ A brief overview of Archey's directory structure is:
 │   └── *.py         // Entry points and main Python modules
 ├── dist/            // Packages and binaries generation target
 ├── packaging/       // Build scripts for packaging
-├── .mypy.ini        // Mypy configuration file
-├── .pylintrc        // Pylint configuration file
+├── pyproject.toml   // Project tools configuration file (PEP-518)
 ├── CHANGELOG.md     // Changelog info
 ├── COPYRIGHT.md     // Copyright info
 ├── LICENSE          // Project licensing
@@ -177,5 +176,5 @@ In this way, you can always be sure that your methods are dealing with the defau
 Sure, you might :
 
 * propose documentation fixes or improvements for internal doc-strings, manual page, README or even [this very Wiki](https://github.com/HorlogeSkynet/archey4/wiki) ;
-* discuss changes or new features regarding the future ([roadmap](https://github.com/HorlogeSkynet/archey4/projects)) ;
+* discuss changes or new features regarding the future ([roadmap](https://github.com/HorlogeSkynet/archey4/projects?type=classic)) ;
 * consider [sponsoring the maintainer](https://liberapay.com/HorlogeSkynet).
