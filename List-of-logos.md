@@ -58,7 +58,7 @@ Here is an overview of the logos for each distribution, and the alternatives you
 ## macOS retro logo (low intensity)
 `archey -d darwin -l retro_low`
 
-TODO :warning:
+![image](https://github.com/HorlogeSkynet/archey4/assets/5331869/5633f2ef-91cd-4e39-8787-e6347a2299cf)
 
 ## macOS WWDC20 logo
 `archey -d darwin -l wwdc20`
