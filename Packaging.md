@@ -20,4 +20,4 @@ Source distributions may be watched [here](https://pypi.debian.net/archey4/).
 ## Notes
 
 :warning: .DEB packages are compatible with **any** Python 3.6+ version.  
-:warning: Several .RPM packages are built, each one compatible against a **specific** supported Python version.
+:warning: Several .RPM packages are built, each one compatible with a **specific** Python version.
