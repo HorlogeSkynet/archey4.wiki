@@ -19,6 +19,8 @@ Source distributions may be watched [here](https://pypi.debian.net/archey4/).
 
 ## Notes
 
-:warning: [archey4-git](https://aur.archlinux.org/packages/archey4-git) AUR package **is not** maintained by developers team.  
-:warning: .DEB packages are compatible with **any** Python 3.6+ version.  
-:warning: Several .RPM packages are built, each one compatible with a **specific** Python version.
+:warning: [archey4-git](https://aur.archlinux.org/packages/archey4-git) AUR package **is not** maintained by project development team
+
+:warning: .DEB packages are compatible with **any** Python 3.6+ version
+
+:warning: Several .RPM packages are built, each one compatible with a **specific** Python version
