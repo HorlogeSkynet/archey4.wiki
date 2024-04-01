@@ -82,6 +82,11 @@ Here is an overview of the logos for each distribution, and the alternatives you
 
 ![image](https://github.com/HorlogeSkynet/archey4/assets/12384431/bf1dc864-56da-4bc1-8d24-8ceb764bac5c)
 
+## EndeavourOS
+`archey -d endeavouros`
+
+![image](https://github.com/HorlogeSkynet/archey4/assets/5331869/1228e39c-1d2e-4659-84d6-4fe131c72522)
+
 ## Enso OS
 `archey -d enso`
 
