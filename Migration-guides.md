@@ -1,5 +1,17 @@
 # Migration guides
 
+## v4.14.2 &rarr; v4.14.3
+
+### Enabling icons for entries change their name
+
+New `entries_icon` option (disabled by default) controls whether (Nerd Fonts) icons should be added next to entry names .  
+Internal implementation appends icons to each entry own name. This means **enabling the option while consuming the API will cause breakage**.
+
+```diff
+- archey -j | jq -r '.data.DesktopEnvironment.release'
++ archey -j | jq -r '.data." Desktop Environment".release'
+```
+
 ## v4.11 &rarr; v4.12
 
 ### Multi-words names entries will be now "prettified" in output
