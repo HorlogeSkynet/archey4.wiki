@@ -2,6 +2,20 @@
 
 ## v4.14.2 &rarr; v4.14.3
 
+### `WindowManager` entry now exposes display server protocol
+
+```diff
+- archey -j | jq -r '.data."Window Manager"'
+- Cinnamon
++ archey -j | jq -r '.data."Window Manager"'
++ {
++   "name": "Cinnamon",
++   "display_server_protocol": "X11"
++ }
++ archey -j | jq -r '.data."Window Manager".name'
++ Cinnamon
+```
+
 ### Enabling icons for entries change their name
 
 New `entries_icon` option (disabled by default) controls whether (Nerd Fonts) icons should be added next to entry names .  
