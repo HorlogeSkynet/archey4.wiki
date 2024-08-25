@@ -176,5 +176,5 @@ In this way, you can always be sure that your methods are dealing with the defau
 Sure, you might :
 
 * propose documentation fixes or improvements for internal doc-strings, manual page, README or even [this very Wiki](https://github.com/HorlogeSkynet/archey4/wiki) ;
-* discuss changes or new features regarding the future ([roadmap](https://github.com/HorlogeSkynet/archey4/projects?type=classic)) ;
+* discuss changes or new features regarding the future ([roadmap](https://github.com/users/HorlogeSkynet/projects/5)) ;
 * consider [sponsoring the maintainer](https://liberapay.com/HorlogeSkynet).
