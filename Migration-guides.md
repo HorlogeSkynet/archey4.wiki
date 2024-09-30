@@ -5,7 +5,6 @@
 ### `Packages` entry now shows counts divided by package managers
 
 ```diff
-```diff
 - archey -j | jq -r '.data.Packages'
 - 8
 + archey -j | jq -r '.data.Packages'
