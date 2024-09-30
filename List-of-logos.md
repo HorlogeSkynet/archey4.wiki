@@ -172,6 +172,11 @@ Here is an overview of the logos for each distribution, and the alternatives you
 
 ![image](https://github.com/HorlogeSkynet/archey4/assets/12384431/97a4ca59-ab66-416a-b2bb-7a4410d36960)
 
+## Quirinux
+`archey -d quirinux`
+
+![image](https://github.com/user-attachments/assets/ad8d258c-369c-4580-99be-b40e8a8874c7)
+
 ## Raspberry Pi OS/Raspbian
 `archey -d raspbian`
 
