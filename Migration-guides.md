@@ -2,7 +2,7 @@
 
 ## v4.14.3 &rarr; v4.15.0
 
-### `Packages` entry now exposes count divided by package managers
+### `Packages` entry now shows counts divided by package managers
 
 ```diff
 ```diff
