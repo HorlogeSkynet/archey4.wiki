@@ -1,5 +1,22 @@
 # Migration guides
 
+## v4.14.3 &rarr; v4.15.0
+
+### `Packages` entry now exposes count divided by package managers
+
+```diff
+```diff
+- archey -j | jq -r '.data.Packages'
+- 8
++ archey -j | jq -r '.data.Packages'
++ {
++   "dpkg": 5,
++   "flatpak": 3
++ }
++ archey -j | jq -r '.data.Packages.dpkg'
++ 5
+```
+
 ## v4.14.2 &rarr; v4.14.3
 
 ### `WindowManager` entry now exposes display server protocol
